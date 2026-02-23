@@ -1,0 +1,58 @@
+Intelligent Retail Sales Insights Assistant (IRSI)
+
+1. Business Problem Statement
+Retail managers often struggle to quickly identify emerging sales trends, underperforming products, and promotion effectiveness across multiple stores. Manual spreadsheet analysis is time-consuming and prone to error.
+Stakeholders: Retail store managers, sales analysts, and regional executives.
+Why It Matters: Fast, accurate insights drive data-based decisions that can increase revenue, optimize inventory, and reduce stockouts.
+
+2. Tool Concept
+System: An AI-powered sales analysis assistant that ingests point-of-sale data to provide natural-language insights, predictive sales forecasts, and personalized business recommendations.
+Decisions Supported: Stock replenishment, discount strategy, and sales forecasting.
+Users: Store managers interact with the tool via a chat-like interface that answers their “what if” questions (e.g., “What products performed best this week?” or “How will next month’s sales look if we offer a 10% discount?”).
+
+3. Functional Requirements
+•	The system shall connect to a CSV or SQL sales database.
+•	The system shall generate automated summaries for daily, weekly, and monthly sales.
+•	The system shall allow natural language querying through a local LLM.
+•	The system shall produce predictive models (linear regression, time series) for sales forecasting.
+•	The system shall export insights in visual dashboards (via Power BI or Python charts).
+
+4. Nonfunctional Requirements
+•	Must operate offline with local sales data (no cloud dependency).
+•	Data privacy must be ensured by local-only processing.
+•	Response latency shall be under 3 seconds for data queries.
+•	Reliability: at least 95% uptime in testing demos.
+•	Security: user authentication and restricted data access.
+•	Logging for user queries and generated insights for evaluation.
+
+5. Agentic Architecture
+Local LLM (e.g., Llama 3 or GPT-4 all-mini) supports reasoning.
+Tools: Data retrieval scripts (pandas), chart generation modules, forecasting scripts.
+Memory: Session-limited memory stores user queries during interaction.
+Guardrails: Validation checks for query syntax and output sanity before display.
+Data Flow: User → Local LLM → Data retrieval → Computation → Response summary → Visualization.
+
+6. 9-Week Implementation Timeline
+
+7. Week 1–2: Problem definition, dataset sourcing, requirement documentation.
+
+8. Week 3: Design architecture and data preprocessing.
+
+9. Week 4: Build retrieval and analytical modules.
+
+10. Week 5: Integrate local LLM interface.
+
+11. Week 6: Implement visualization layer.
+
+12. Week 7: Conduct vertical slice prototype test.
+
+13. Week 8: Evaluate performance and iterate.
+
+14. Week 9: Final demo and presentation.
+
+15. Evaluation Plan
+Metrics: prediction accuracy (MAE < 10%), latency (≤ 3s per request), user satisfaction (survey-based).
+Test Scenarios: sample sales datasets from 3 retail branches; performance on promo forecasting and inventory optimization.
+
+16. Demo Script
+The manager uploads a sales CSV → asks “Which region had the highest weekly growth?” → the system shows a visual chart and key insight → manager asks “What will happen if I reduce price by 5%?” → system predicts expected revenue shift → success shown by clear, actionable response
